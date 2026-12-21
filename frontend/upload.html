@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoVision AI - Satellite Upload</title>
+    <link rel="stylesheet" href="upload.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>GeoVision AI</h1>
+        <h2>Satellite Image Upload</h2>
+
+        <p>Upload your satellite image for analysis</p>
+
+        <div class="upload-box">
+
+            <h3>Select Satellite Image</h3>
+
+            <input type="file" id="imageInput"
+                   accept="image/png, image/jpeg">
+
+            <p>Supported formats: JPG, JPEG, PNG</p>
+            <p>Maximum file size: 10 MB</p>
+
+            <button onclick="uploadImage()">
+                Upload Image
+            </button>
+
+            <button onclick="removeImage()">
+                Remove Image
+            </button>
+
+        </div>
+
+        <div id="preview"></div>
+
+        <p id="message"></p>
+
+    </div>
+
+    <script src="upload.js"></script>
+
+</body>
+</html>

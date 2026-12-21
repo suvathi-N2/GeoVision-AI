@@ -1,0 +1,64 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf2f8;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.container {
+    width: 70%;
+    margin: 60px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #1565c0;
+    font-size: 35px;
+}
+
+h2 {
+    color: #333;
+}
+
+.upload-box {
+    margin-top: 30px;
+    padding: 35px;
+    border: 2px dashed #1565c0;
+    border-radius: 12px;
+    background: #f8fbff;
+}
+
+input {
+    margin: 20px;
+}
+
+button {
+    background: #1565c0;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #003c8f;
+}
+
+#preview img {
+    width: 350px;
+    max-width: 100%;
+    margin-top: 25px;
+    border-radius: 10px;
+}
+
+#message {
+    font-weight: bold;
+    margin-top: 20px;
+}
