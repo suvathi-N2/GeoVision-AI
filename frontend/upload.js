@@ -1,5 +1,5 @@
 
-function uploadImage() {
+async function uploadImage() {
 
     let file = document.getElementById("imageInput").files[0];
 
@@ -29,21 +29,42 @@ function uploadImage() {
         return;
     }
 
+    // Show image preview
     let reader = new FileReader();
 
     reader.onload = function(event) {
-
         let img = document.createElement("img");
-
         img.src = event.target.result;
-
         preview.appendChild(img);
-
-        message.innerHTML = "Image uploaded successfully!";
-        message.style.color = "green";
     };
 
     reader.readAsDataURL(file);
+
+    // Send image to Flask backend
+    let formData = new FormData();
+    formData.append("image", file);
+
+    message.innerHTML = "Uploading image...";
+    message.style.color = "blue";
+
+    try {
+
+        let response = await fetch("http://127.0.0.1:5000/upload", {
+            method: "POST",
+            body: formData
+        });
+
+        let result = await response.json();
+
+        message.innerHTML = result.message;
+        message.style.color = response.ok ? "green" : "red";
+
+    } catch (error) {
+
+        message.innerHTML = "Backend connection failed!";
+        message.style.color = "red";
+
+    }
 }
 
 
